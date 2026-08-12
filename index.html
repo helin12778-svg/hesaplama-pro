@@ -2,100 +2,270 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Hesaplama Pro</title>
+<title>Sayaç Hesaplama Pro</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}
-.container{max-width:1200px;margin:auto;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-h1{font-size:23px;margin:0}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 9px #00000010}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}label{display:block;font-size:12px;font-weight:bold;margin-bottom:4px}
-input,select,button{width:100%;min-height:42px;border:1px solid #ccd4e0;border-radius:8px;padding:8px;font-size:15px;background:#fff}
-button{border:0;background:#2563eb;color:#fff;font-weight:bold}.green{background:#16a34a}.red{background:#dc2626}.gray{background:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,Helvetica,sans-serif}
+.container{max-width:1250px;margin:auto;padding:12px}
+h1{margin:0;font-size:23px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}
+input,select,button{width:100%;min-height:42px;border:1px solid #cbd5e1;border-radius:9px;padding:8px;font-size:15px;background:#fff}
+button{border:0;background:#2563eb;color:#fff;font-weight:bold;cursor:pointer}
+.green{background:#16a34a}.red{background:#dc2626}.gray{background:#64748b}.orange{background:#d97706}
 .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.formula{font-family:monospace}.result{font-size:24px;font-weight:bold;text-align:center;background:#eef4ff;padding:10px;border-radius:9px;margin-top:10px}
-.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:center}th{background:#eef2f7;position:sticky;top:0}
-td input{min-width:90px}.normal{color:#15803d;font-weight:bold}.bad{color:#dc2626;font-weight:bold}.warn{color:#b45309;font-weight:bold}
-.chart{width:100%;height:280px}.muted{font-size:12px;color:#64748b}.status{text-align:center;font-weight:bold;min-height:20px;margin-top:7px}
-@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.card{padding:11px}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}h1{font-size:20px}}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.meterBox{border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc}
+.meterBox h3{margin:0 0 8px}
+.diff{font-size:20px;font-weight:bold;text-align:center;background:#eef4ff;border-radius:8px;padding:8px}
+.resultGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resultBox{padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0}
+.big{font-size:25px;font-weight:bold;text-align:center;margin-top:5px}
+.normal{color:#15803d;font-weight:bold}.bad{color:#dc2626;font-weight:bold}.warn{color:#b45309;font-weight:bold}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:1050px}
+th,td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:center}
+th{background:#eef2f7}
+td input,td select{min-width:100px}
+.small{font-size:12px;color:#64748b}
+.status{text-align:center;font-weight:bold;min-height:20px;margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.meter{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.resultGrid{grid-template-columns:1fr}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}h1{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="top"><h1>🧮 Hesaplama Pro</h1><button style="width:auto;padding:0 15px" onclick="installInfo()">📱 Ana Ekrana Ekle</button></div>
+
+<div class="top">
+  <h1>⚡ Sayaç Hesaplama Pro</h1>
+  <button style="width:auto;padding:0 14px" onclick="installInfo()">📱 Ana Ekrana Ekle</button>
+</div>
 
 <div class="card">
-<h3 style="margin:0 0 10px">Yeni İşlem</h3>
-<div class="grid">
-<div><label>1. Sayı</label><input id="a" inputmode="decimal" placeholder="100"></div>
-<div><label>İşlem</label><select id="op"><option value="+">+ Topla</option><option value="-">− Çıkar</option><option value="*">× Çarp</option><option value="/">÷ Böl</option><option value="%">% Hesapla</option></select></div>
-<div><label>2. Sayı</label><input id="b" inputmode="decimal" placeholder="20"></div>
-<div><label>Ondalık</label><input id="dec" type="number" value="2" min="0" max="10"></div>
+  <h3 style="margin:0 0 10px">📅 Yeni Sayaç Kaydı</h3>
+  <div class="grid">
+    <div><label>Tarih</label><input id="date" type="date"></div>
+    <div><label>Ondalık basamak</label><input id="dec" type="number" min="0" max="6" value="2"></div>
+    <div><label>Endüktif sınır (%)</label><input id="indLimit" inputmode="decimal" value="20"></div>
+    <div><label>Kapasitif sınır (%)</label><input id="capLimit" inputmode="decimal" value="15"></div>
+  </div>
 </div>
-<div class="result" id="result">—</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px">🔢 Sayaç Değerleri</h3>
+<div class="meter">
+
+<div class="meterBox">
+<h3>1.8.0 — Aktif</h3>
+<label>İlk değer</label><input id="aStart" inputmode="decimal" placeholder="Örn. 18335,14">
+<label style="margin-top:8px">Son değer</label><input id="aEnd" inputmode="decimal" placeholder="Örn. 18350,86">
+<div class="small">Fark = Son − İlk</div>
+<div class="diff" id="aDiff">—</div>
+</div>
+
+<div class="meterBox">
+<h3>5.8.0 — Endüktif</h3>
+<label>İlk değer</label><input id="iStart" inputmode="decimal" placeholder="Örn. 4627,73">
+<label style="margin-top:8px">Son değer</label><input id="iEnd" inputmode="decimal" placeholder="Örn. 4627,99">
+<div class="small">Fark = Son − İlk</div>
+<div class="diff" id="iDiff">—</div>
+</div>
+
+<div class="meterBox">
+<h3>8.8.0 — Kapasitif</h3>
+<label>İlk değer</label><input id="cStart" inputmode="decimal" placeholder="Örn. 2464,88">
+<label style="margin-top:8px">Son değer</label><input id="cEnd" inputmode="decimal" placeholder="Örn. 2465,31">
+<div class="small">Fark = Son − İlk</div>
+<div class="diff" id="cDiff">—</div>
+</div>
+
+</div>
+
 <div class="actions">
-<button onclick="calculate()">🧮 Hesapla</button><button class="green" onclick="save()">💾 Sonucu Kaydet</button><button class="gray" onclick="clearInputs()">Temizle</button><button onclick="addRow()">➕ Boş Satır</button>
-</div><div id="status" class="status"></div>
+<button onclick="calculate()">🧮 Hesapla</button>
+<button class="green" onclick="save()">💾 Sonucu Kaydet</button>
+<button class="gray" onclick="clearForm()">Temizle</button>
+<button class="orange" onclick="fillExample()">📝 Örnek Doldur</button>
+</div>
+<div id="status" class="status"></div>
 </div>
 
 <div class="card">
-<h3 style="margin:0 0 10px">⚙️ Sınırlar ve Filtre</h3>
-<div class="grid">
-<div><label>Alt sınır</label><input id="min" inputmode="decimal" placeholder="Örn. 10"></div>
-<div><label>Üst sınır</label><input id="max" inputmode="decimal" placeholder="Örn. 100"></div>
-<div><label>Tarih ara</label><input id="searchDate" type="date" oninput="render()"></div>
-<div><label>Durum filtresi</label><select id="filter" onchange="render()"><option value="ALL">Tümü</option><option value="NORMAL">Normal</option><option value="BAD">Sınır dışı</option></select></div>
+<h3 style="margin:0 0 10px">📊 Sonuçlar</h3>
+<div class="resultGrid">
+<div class="resultBox">
+<b>Endüktif hesap</b>
+<div class="small">5.8.0 farkı ÷ 1.8.0 farkı × 100</div>
+<div class="big" id="indResult">—</div>
+<div id="indStatus" class="status"></div>
 </div>
+<div class="resultBox">
+<b>Kapasitif hesap</b>
+<div class="small">8.8.0 farkı ÷ 1.8.0 farkı × 100</div>
+<div class="big" id="capResult">—</div>
+<div id="capStatus" class="status"></div>
+</div>
+</div>
+<p class="small">Not: Program hesaplamayı otomatik yapar; hangi sayaç değerlerinin birbirinden çıkarılacağı sabittir. Yüzde hesabında reaktif fark, 1.8.0 aktif farkına bölünüp 100 ile çarpılır.</p>
 </div>
 
 <div class="card">
-<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="margin:0">📊 Excel Tarzı Kayıt Tablosu</h3><span class="muted">Hücreleri düzenleyebilirsin</span></div>
-<div class="tablewrap"><table><thead><tr><th>Seç</th><th>#</th><th>Tarih</th><th>1. Sayı</th><th>İşlem</th><th>2. Sayı</th><th>Sonuç</th><th>Durum</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<h3 style="margin:0 0 10px">📋 Kayıtlar</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Seç</th><th>Tarih</th><th>1.8.0 İlk</th><th>1.8.0 Son</th><th>1.8.0 Fark</th><th>5.8.0 Fark</th><th>Endüktif %</th><th>8.8.0 Fark</th><th>Kapasitif %</th><th>Durum</th></tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
 <div class="actions">
-<button onclick="deleteSelected()" class="red">🗑 Seçilenleri Sil</button><button onclick="clearAll()" class="red">🗑 Tümünü Sil</button><button onclick="exportJSON()" class="gray">💾 Yedekle</button><button onclick="document.getElementById('file').click()" class="gray">📂 Yedeği Aç</button>
+<button class="red" onclick="deleteSelected()">🗑 Seçilenleri Sil</button>
+<button class="red" onclick="clearAll()">🗑 Tümünü Sil</button>
+<button class="gray" onclick="backup()">💾 Yedekle</button>
+<button class="gray" onclick="document.getElementById('file').click()">📂 Yedeği Aç</button>
 </div>
-<input id="file" type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+<input id="file" type="file" accept=".json" style="display:none" onchange="restore(event)">
 </div>
 
-<div class="card"><h3 style="margin-top:0">📈 Sonuç Grafiği</h3><canvas id="chart" class="chart"></canvas></div>
-<div class="card"><h3 style="margin-top:0">📌 Özet</h3><div id="summary">Kayıt yok.</div><div class="actions"><button class="green" onclick="exportCSV()">📥 Excel/CSV İndir</button><button onclick="window.print()">🖨 Yazdır / PDF</button></div></div>
+<div class="card">
+<h3 style="margin:0 0 10px">📌 Özet</h3>
+<div id="summary">Kayıt yok.</div>
+<div class="actions">
+<button class="green" onclick="exportCSV()">📥 Excel / CSV</button>
+<button onclick="window.print()">🖨 Yazdır / PDF</button>
+</div>
+</div>
+
 </div>
 
 <script>
-let records=JSON.parse(localStorage.getItem("hesap_pro")||"[]");
+let records=JSON.parse(localStorage.getItem("sayac_hesaplama_pro")||"[]");
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-function num(v){v=String(v).trim().replace(/\s/g,"");if(!v)throw Error("Sayı boş bırakılamaz.");if(v.includes(",")&&v.includes("."))v=v.replace(/\./g,"").replace(",",".");else v=v.replace(",",".");let n=Number(v);if(!Number.isFinite(n))throw Error("Geçerli sayı girin.");return n}
-function dec(){let d=parseInt($("dec").value);if(!Number.isInteger(d)||d<0||d>10)throw Error("Ondalık 0-10 arası olmalı.");return d}
-function fmt(n){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:dec(),maximumFractionDigits:dec()})}
+$("date").value=new Date().toISOString().slice(0,10);
+
+function num(v){
+  v=String(v).trim().replace(/\s/g,"");
+  if(!v) throw Error("Değerlerden biri boş.");
+  if(v.includes(",")&&v.includes(".")) v=v.replace(/\./g,"").replace(",",".");
+  else v=v.replace(",",".");
+  let n=Number(v);
+  if(!Number.isFinite(n)) throw Error("Geçerli bir sayı girin.");
+  return n;
+}
+function dec(){
+  let d=parseInt($("dec").value);
+  if(!Number.isInteger(d)||d<0||d>6) throw Error("Ondalık basamak 0-6 arasında olmalı.");
+  return d;
+}
+function fmt(n){
+  return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:dec(),maximumFractionDigits:dec()});
+}
+function limitNum(id){return num($(id).value)}
+function calcData(){
+  let aS=num($("aStart").value),aE=num($("aEnd").value);
+  let iS=num($("iStart").value),iE=num($("iEnd").value);
+  let cS=num($("cStart").value),cE=num($("cEnd").value);
+  let a=aE-aS,i=iE-iS,c=cE-cS;
+  if(a===0) throw Error("1.8.0 farkı 0 olamaz.");
+  let ip=i/a*100,cp=c/a*100;
+  return {aS,aE,a,iS,iE,i,cS,cE,c,ip,cp};
+}
 function calculate(){
- try{let a=num($("a").value),b=num($("b").value),op=$("op").value,r;
- if(op==="+")r=a+b;if(op==="-")r=a-b;if(op==="*")r=a*b;if(op==="/"){if(b===0)throw Error("Sıfıra bölme yapılamaz.");r=a/b}if(op==="%")r=a*b/100;
- r=Number(r.toFixed(dec()));$("result").textContent=fmt(r);$("status").textContent="Hesaplandı.";return r
+ try{
+  let x=calcData();
+  $("aDiff").textContent=fmt(x.a);
+  $("iDiff").textContent=fmt(x.i);
+  $("cDiff").textContent=fmt(x.c);
+  $("indResult").textContent=fmt(x.ip)+" %";
+  $("capResult").textContent=fmt(x.cp)+" %";
+  let il=limitNum("indLimit"),cl=limitNum("capLimit");
+  setStatus("indStatus",x.ip<=il,"Endüktif: "+(x.ip<=il?"SINIR İÇİNDE":"SINIR AŞILDI"));
+  setStatus("capStatus",x.cp<=cl,"Kapasitif: "+(x.cp<=cl?"SINIR İÇİNDE":"SINIR AŞILDI"));
+  $("status").textContent="Hesaplama tamamlandı.";
+  return x;
  }catch(e){$("status").textContent=e.message;return null}
 }
-function status(r){try{if($("min").value&&r<num($("min").value))return"ALT SINIRIN ALTINDA";if($("max").value&&r>num($("max").value))return"ÜST SINIRIN ÜZERİNDE";return"NORMAL"}catch(e){return"SINIR HATALI"}}
-function save(){let r=calculate();if(r===null)return;records.push({date:new Date().toISOString(),a:$("a").value,op:$("op").value,b:$("b").value,result:r,status:status(r)});persist();render();$("status").textContent="Sonuç kaydedildi."}
-function addRow(){records.push({date:new Date().toISOString(),a:"",op:"+",b:"",result:0,status:"NORMAL"});persist();render()}
-function persist(){localStorage.setItem("hesap_pro",JSON.stringify(records))}
-function render(){
- let filter=$("filter").value,date=$("searchDate").value;let list=records.map((r,i)=>({...r,i})).filter(r=>(filter==="ALL"||(filter==="NORMAL"?r.status==="NORMAL":r.status!=="NORMAL"))&&(!date||r.date.slice(0,10)===date));
- $("tbody").innerHTML=list.map((r,n)=>`<tr><td><input type="checkbox" data-i="${r.i}" style="width:20px;min-height:20px"></td><td>${n+1}</td><td><input type="date" value="${r.date.slice(0,10)}" onchange="editDate(${r.i},this.value)"></td><td><input value="${esc(r.a)}" inputmode="decimal" onchange="edit(${r.i},'a',this.value)"></td><td><select onchange="edit(${r.i},'op',this.value)"><option ${r.op==="+"?"selected":""}>+</option><option ${r.op==="-"?"selected":""}>-</option><option ${r.op==="*"?"selected":""}>×</option><option ${r.op==="/"?"selected":""}>÷</option><option ${r.op==="%"?"selected":""}>%</option></select></td><td><input value="${esc(r.b)}" inputmode="decimal" onchange="edit(${r.i},'b',this.value)"></td><td><b>${fmt(Number(r.result)||0)}</b></td><td class="${r.status==="NORMAL"?"normal":"bad"}">${esc(r.status)}</td></tr>`).join("");
- summary();drawChart()
+function setStatus(id,ok,text){
+ $(id).textContent=text;
+ $(id).className="status "+(ok?"normal":"bad");
 }
-function edit(i,k,v){try{records[i][k]=v;let a=num(records[i].a),b=num(records[i].b),op=records[i].op,r;if(op==="+")r=a+b;if(op==="-")r=a-b;if(op==="*")r=a*b;if(op==="/"){if(b===0)throw Error();r=a/b}if(op==="%")r=a*b/100;records[i].result=Number(r.toFixed(dec()));records[i].status=status(records[i].result);persist();render()}catch(e){$("status").textContent="Satır hesabı için geçerli değer girin."}}
-function editDate(i,v){records[i].date=v+"T00:00:00";persist();render()}
-function deleteSelected(){let ids=[...document.querySelectorAll("#tbody input[type=checkbox]:checked")].map(x=>+x.dataset.i);records=records.filter((_,i)=>!ids.includes(i));persist();render()}
-function clearAll(){if(confirm("Tüm kayıtlar silinsin mi?")){records=[];persist();render()}}
-function clearInputs(){$("a").value="";$("b").value="";$("result").textContent="—";$("status").textContent="Hazır."}
-function exportJSON(){let blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});download(blob,"hesaplama_yedek.json")}
-function importJSON(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{records=JSON.parse(rd.result);persist();render()}catch(x){alert("Yedek dosyası geçersiz.")}};rd.readAsText(f)}
-function exportCSV(){let rows=[["Tarih","1. Sayı","İşlem","2. Sayı","Sonuç","Durum"],...records.map(r=>[r.date,r.a,r.op,r.b,r.result,r.status])];let csv="\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n");download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"hesaplar.csv")}
-function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-function summary(){if(!records.length){$("summary").textContent="Kayıt yok.";return}let vals=records.map(r=>Number(r.result)||0),sum=vals.reduce((a,b)=>a+b,0),avg=sum/vals.length,max=Math.max(...vals),min=Math.min(...vals);$("summary").innerHTML=`<b>Kayıt:</b> ${vals.length} &nbsp; <b>Toplam:</b> ${fmt(sum)} &nbsp; <b>Ortalama:</b> ${fmt(avg)} &nbsp; <b>En düşük:</b> ${fmt(min)} &nbsp; <b>En yüksek:</b> ${fmt(max)}`}
-function drawChart(){let c=$("chart"),ctx=c.getContext("2d"),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio;ctx.clearRect(0,0,w,h);if(!records.length)return;let vals=records.slice(-30).map(r=>Number(r.result)||0),mx=Math.max(...vals,1),pad=35;ctx.beginPath();ctx.moveTo(pad,h-pad);vals.forEach((v,i)=>{let x=pad+i*(w-2*pad)/Math.max(vals.length-1,1),y=h-pad-(v/mx)*(h-2*pad);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillText("Son 30 kayıt",pad,18)}
-function installInfo(){alert("Chrome/Safari menüsünden 'Ana ekrana ekle' seçeneğini kullanabilirsin. Böylece uygulama gibi açılır.")}
+function save(){
+ let x=calculate();if(!x)return;
+ records.push({
+  date:$("date").value,
+  aS:x.aS,aE:x.aS+x.a,a:x.a,
+  iS:x.iS,iE:x.iS+x.i,i:x.i,ip:x.ip,
+  cS:x.cS,cE:x.cS+x.c,c:x.c,cp:x.cp,
+  indLimit:num($("indLimit").value),capLimit:num($("capLimit").value)
+ });
+ persist();render();$("status").textContent="Sonuç kaydedildi.";
+}
+function persist(){localStorage.setItem("sayac_hesaplama_pro",JSON.stringify(records))}
+function render(){
+ $("tbody").innerHTML=records.map((r,i)=>{
+  let indOK=r.ip<=r.indLimit,capOK=r.cp<=r.capLimit;
+  let overall=indOK&&capOK;
+  return `<tr>
+  <td><input type="checkbox" data-i="${i}" style="width:20px;min-height:20px"></td>
+  <td>${r.date}</td><td>${fmt(r.aS)}</td><td>${fmt(r.aE)}</td><td>${fmt(r.a)}</td>
+  <td>${fmt(r.i)}</td><td class="${indOK?"normal":"bad"}">${fmt(r.ip)} %</td>
+  <td>${fmt(r.c)}</td><td class="${capOK?"normal":"bad"}">${fmt(r.cp)} %</td>
+  <td class="${overall?"normal":"bad"}">${overall?"NORMAL":"SINIR DIŞI"}</td>
+  </tr>`
+ }).join("");
+ summary();
+}
+function deleteSelected(){
+ let ids=[...document.querySelectorAll("#tbody input:checked")].map(x=>+x.dataset.i);
+ records=records.filter((_,i)=>!ids.includes(i));persist();render();
+}
+function clearAll(){if(records.length&&confirm("Tüm kayıtlar silinsin mi?")){records=[];persist();render()}}
+function clearForm(){
+ ["aStart","aEnd","iStart","iEnd","cStart","cEnd"].forEach(id=>$(id).value="");
+ ["aDiff","iDiff","cDiff","indResult","capResult"].forEach(id=>$(id).textContent="—");
+ $("indStatus").textContent="";$("capStatus").textContent="";$("status").textContent="Hazır.";
+}
+function fillExample(){
+ $("aStart").value="18335,14";$("aEnd").value="18350,96";
+ $("iStart").value="4627,73";$("iEnd").value="4627,99";
+ $("cStart").value="2464,88";$("cEnd").value="2465,31";
+ calculate();
+}
+function backup(){
+ let blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+ download(blob,"sayac_hesaplama_yedek.json");
+}
+function restore(e){
+ let f=e.target.files[0];if(!f)return;
+ let rd=new FileReader();rd.onload=()=>{try{records=JSON.parse(rd.result);persist();render();$("status").textContent="Yedek açıldı."}catch(x){$("status").textContent="Yedek dosyası geçersiz."}};rd.readAsText(f);
+}
+function exportCSV(){
+ let rows=[["Tarih","1.8.0 İlk","1.8.0 Son","1.8.0 Fark","5.8.0 Fark","Endüktif %","8.8.0 Fark","Kapasitif %","Endüktif Sınır","Kapasitif Sınır"],
+ ...records.map(r=>[r.date,r.aS,r.aE,r.a,r.i,r.ip,r.c,r.cp,r.indLimit,r.capLimit])];
+ let csv="\ufeff"+rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
+ download(new Blob([csv],{type:"text/csv;charset=utf-8"}),"sayac_hesaplamalari.csv");
+}
+function download(blob,name){
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+function summary(){
+ if(!records.length){$("summary").textContent="Kayıt yok.";return}
+ let ip=records.map(r=>r.ip),cp=records.map(r=>r.cp);
+ let avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ $("summary").innerHTML=`<b>Toplam kayıt:</b> ${records.length} &nbsp; | &nbsp;
+ <b>Ortalama endüktif:</b> ${fmt(avg(ip))}% &nbsp; | &nbsp;
+ <b>Ortalama kapasitif:</b> ${fmt(avg(cp))}% &nbsp; | &nbsp;
+ <b>En yüksek endüktif:</b> ${fmt(Math.max(...ip))}% &nbsp; | &nbsp;
+ <b>En yüksek kapasitif:</b> ${fmt(Math.max(...cp))}%`;
+}
+function installInfo(){
+ alert("Chrome'da menü (⋮) > Ana ekrana ekle seçeneğini kullanabilirsin.");
+}
 render();
 </script>
 </body>
